@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="TestMu Regression Suite" parallel="classes" thread-count="3" verbose="1">
+
+    <listeners>
+        <listener class-name="com.testmu.utils.ExtentReportListener"/>
+        <listener class-name="com.testmu.utils.LLMFailureListener"/>
+    </listeners>
+
+    <test name="Login Tests">
+        <groups>
+            <run>
+                <include name="login"/>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.testmu.tests.login.ValidLoginTest"/>
+            <class name="com.testmu.tests.login.InvalidCredentialsTest"/>
+            <class name="com.testmu.tests.login.ForgotPasswordTest"/>
+            <class name="com.testmu.tests.login.SessionExpiryTest"/>
+            <class name="com.testmu.tests.login.BruteForceTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard Tests">
+        <groups>
+            <run>
+                <include name="dashboard"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.testmu.tests.dashboard.WidgetLoadingTest"/>
+            <class name="com.testmu.tests.dashboard.DataAccuracyTest"/>
+            <class name="com.testmu.tests.dashboard.FilterSortTest"/>
+            <class name="com.testmu.tests.dashboard.ResponsiveLayoutTest"/>
+            <class name="com.testmu.tests.dashboard.PermissionVisibilityTest"/>
+        </classes>
+    </test>
+
+    <test name="API Tests">
+        <groups>
+            <run>
+                <include name="api"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.testmu.tests.api.AuthTokenTest"/>
+            <class name="com.testmu.tests.api.CrudTest"/>
+            <class name="com.testmu.tests.api.ErrorHandlingTest"/>
+            <class name="com.testmu.tests.api.RateLimitTest"/>
+            <class name="com.testmu.tests.api.SchemaValidationTest"/>
+        </classes>
+    </test>
+
+</suite>

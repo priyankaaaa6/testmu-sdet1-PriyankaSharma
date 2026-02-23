@@ -1,0 +1,49 @@
+name: TestMu SDET — Regression Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  run-testng-suite:
+    name: Run TestNG Suite
+    runs-on: ubuntu-latest
+
+    env:
+      ANTHROPIC_API_KEY:  ${{ secrets.ANTHROPIC_API_KEY }}
+      BASE_URL:           ${{ secrets.BASE_URL }}
+      API_BASE_URL:       ${{ secrets.API_BASE_URL }}
+      API_TOKEN:          ${{ secrets.API_TOKEN }}
+      VALID_EMAIL:        ${{ secrets.VALID_EMAIL }}
+      VALID_PASSWORD:     ${{ secrets.VALID_PASSWORD }}
+      READONLY_EMAIL:     ${{ secrets.READONLY_EMAIL }}
+      READONLY_PASSWORD:  ${{ secrets.READONLY_PASSWORD }}
+      HEADLESS:           "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Run TestNG suite
+        run: mvn test -B
+        # Maven exits non-zero on test failure → workflow fails automatically
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        if: always()   # Upload even on test failure — report contains LLM analysis
+        with:
+          name: test-report
+          path: reports/
+          retention-days: 7

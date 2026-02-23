@@ -1,0 +1,8 @@
+.env
+target/
+*.class
+reports/*.html
+reports/*.json
+.idea/
+*.iml
+.DS_Store
